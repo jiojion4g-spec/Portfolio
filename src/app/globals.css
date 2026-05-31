@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f6f5f1;
+  --ink: #14201c;
+  --accent: #0e5c54;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "ss01", "cv01", "cv11";
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #0e5c54;
+  color: #f6f5f1;
+}
+
+/* Thin scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #efede6;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c5b8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0e5c54;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8 lg:px-12;
+  }
+
+  /* All-caps mono micro-label used throughout (the "field-note" device) */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-label text-accent;
+  }
+
+  .eyebrow-muted {
+    @apply font-mono text-[11px] uppercase tracking-label text-muted;
+  }
+
+  .display-1 {
+    @apply font-serif font-light leading-[0.95] tracking-tightest;
+    font-size: clamp(2.6rem, 7vw, 6.2rem);
+  }
+
+  .display-2 {
+    @apply font-serif font-light leading-[1.02] tracking-tightest;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+  }
+
+  .lede {
+    @apply font-sans text-lg leading-relaxed text-ink-soft sm:text-xl;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-smooth;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* Hairline rule with a small node, echoing survey / map drawings */
+  .rule-node {
+    @apply relative h-px w-full bg-line;
+  }
+  .rule-node::before {
+    content: "";
+    @apply absolute -top-[3px] left-0 h-[7px] w-[7px] rounded-full bg-accent;
+  }
+}
+
+@layer utilities {
+  /* Faint paper grain for depth */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Cartographic dotted-grid background */
+  .map-grid {
+    background-image: radial-gradient(rgba(20, 32, 28, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
